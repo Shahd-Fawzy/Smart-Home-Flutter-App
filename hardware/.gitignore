@@ -1,0 +1,3 @@
+# Real WiFi / Firebase credentials must never be committed.
+secrets.h
+**/secrets.h

@@ -1,0 +1,33 @@
+{
+  "rules": {
+    "devices": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+
+      "garage_module": {
+        "commands": {
+          "mode":     { ".validate": "newData.isString() && (newData.val() == 'auto' || newData.val() == 'manual')" },
+          "gateOpen": { ".validate": "newData.isBoolean()" }
+        },
+        "settings": {
+          "openThresholdCm":     { ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 100" },
+          "occupiedThresholdCm": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 50" },
+          "autoCloseDelaySec":   { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 60" },
+          "occupiedHoldSec":     { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 30" }
+        }
+      },
+
+      "rain_module": {
+        "commands": {
+          "mode":       { ".validate": "newData.isString() && (newData.val() == 'auto' || newData.val() == 'manual')" },
+          "roofClosed": { ".validate": "newData.isBoolean()" }
+        },
+        "settings": {
+          "rainThresholdPercent": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100" },
+          "autoReopen":           { ".validate": "newData.isBoolean()" },
+          "reopenDelaySec":       { ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 300" }
+        }
+      }
+    }
+  }
+}

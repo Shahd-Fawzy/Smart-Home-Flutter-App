@@ -10,8 +10,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _emailController = TextEditingController(text: 'admin@smarthome.com');
-  final _passController = TextEditingController(text: '123456');
+  final _emailController = TextEditingController();
+  final _passController = TextEditingController();
   final _service = FirebaseService();
   bool _loading = false;
   String? _error;

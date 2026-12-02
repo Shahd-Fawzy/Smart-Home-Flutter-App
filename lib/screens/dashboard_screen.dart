@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../services/firebase_service.dart';
 import '../widgets/room_card.dart';
+import '../widgets/garage_card.dart';
+import '../widgets/rain_window_card.dart';
 import 'login_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -39,29 +41,13 @@ class DashboardScreen extends StatelessWidget {
 
           final devices = Map<dynamic, dynamic>.from(snapshot.data!.snapshot.value as Map);
           final roomData = devices['room_module'] ?? {};
-          final garageData = devices['garage_module'] ?? {};
-          final rainData = devices['rain_module'] ?? {};
           final climateData = devices['climate_module'] ?? {};
 
           return ListView(
             children: [
               RoomCard(data: roomData),
-              _SimpleStatusCard(
-                title: 'Garage Module',
-                icon: Icons.garage,
-                status: 'Car Detected: ${garageData['sensors']?['carDetected'] ?? false}',
-                switchLabel: 'Gate Open',
-                switchValue: garageData['commands']?['gateOpen'] ?? false,
-                onToggle: (val) => service.updateDevice('garage_module/commands/gateOpen', val),
-              ),
-              _SimpleStatusCard(
-                title: 'Rain Module',
-                icon: Icons.water_drop,
-                status: 'Raining: ${rainData['sensors']?['isRaining'] ?? false}',
-                switchLabel: 'Roof Closed',
-                switchValue: rainData['commands']?['roofClosed'] ?? false,
-                onToggle: (val) => service.updateDevice('rain_module/commands/roofClosed', val),
-              ),
+              const GarageCard(),
+              const RainWindowCard(),
               _SimpleStatusCard(
                 title: 'Climate Module',
                 icon: Icons.thermostat,
