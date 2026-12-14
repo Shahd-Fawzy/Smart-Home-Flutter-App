@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/rain_window_state.dart';
 import '../services/rain_window_service.dart';
@@ -262,7 +262,7 @@ class _RainWindowScreenState extends State<RainWindowScreen> {
               max: RainWindowSettings.thresholdMax.toDouble(),
               divisions:
                   RainWindowSettings.thresholdMax - RainWindowSettings.thresholdMin,
-              helper: 'Lower = more sensitive. Rain must stay above it for 2 s.',
+              helper: 'Lower = more sensitive.',
               onChanged: (v) => setState(() {
                 _draft = shown.copyWith(rainThresholdPercent: v.round());
               }),

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Runs a Firebase write and reports the outcome in a SnackBar, so a failed
 /// command (no internet, permission denied) is never silent.

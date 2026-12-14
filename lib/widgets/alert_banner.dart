@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Prominent banner for critical events (rain, sensor fault) and warnings
 /// (module offline).

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Labelled slider for one automation threshold.
 class SettingSlider extends StatelessWidget {

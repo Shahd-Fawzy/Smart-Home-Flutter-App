@@ -1,8 +1,32 @@
 {
   "rules": {
+    ".read": false,
+    ".write": false,
+
     "devices": {
       ".read": "auth != null",
       ".write": "auth != null",
+
+      "door_module": {
+        "commands": {
+          "lock": { ".validate": "newData.isString() && (newData.val() == 'OPEN' || newData.val() == 'LOCKED')" }
+        },
+        "settings": {
+          "autoLock":    { ".validate": "newData.isBoolean()" },
+          "autoLockSec": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 300" }
+        }
+      },
+
+      "room_module": {
+        "commands": {
+          "mode":        { ".validate": "newData.isString() && (newData.val() == 'auto' || newData.val() == 'manual')" },
+          "led":         { ".validate": "newData.isBoolean()" },
+          "curtainOpen": { ".validate": "newData.isBoolean()" }
+        },
+        "settings": {
+          "darkThreshold": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4095" }
+        }
+      },
 
       "garage_module": {
         "commands": {

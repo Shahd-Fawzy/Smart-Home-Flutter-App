@@ -11,9 +11,10 @@ class RainWindowSettings {
   final int reopenDelaySec;
 
   const RainWindowSettings({
-    this.rainThresholdPercent = 30,
-    this.autoReopen = false,
-    this.reopenDelaySec = 30,
+    // Same defaults as RainModule.h on the ESP32.
+    this.rainThresholdPercent = 46,
+    this.autoReopen = true,
+    this.reopenDelaySec = 5,
   });
 
   factory RainWindowSettings.fromMap(Object? raw) {

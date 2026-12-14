@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// StreamBuilder wrapper with the three states every module needs:
 /// loading, error (with retry) and empty (module never wrote any data).

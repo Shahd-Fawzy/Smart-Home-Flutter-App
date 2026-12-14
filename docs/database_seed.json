@@ -1,0 +1,25 @@
+{
+  "devices": {
+    "door_module": {
+      "commands": { "lock": "LOCKED" },
+      "settings": { "autoLock": true, "autoLockSec": 3 }
+    },
+    "room_module": {
+      "commands": { "mode": "auto", "led": false, "curtainOpen": true },
+      "settings": { "darkThreshold": 2000 }
+    },
+    "garage_module": {
+      "commands": { "mode": "auto", "gateOpen": false },
+      "settings": {
+        "openThresholdCm": 15,
+        "occupiedThresholdCm": 8,
+        "autoCloseDelaySec": 3,
+        "occupiedHoldSec": 3
+      }
+    },
+    "rain_module": {
+      "commands": { "mode": "auto", "roofClosed": false },
+      "settings": { "rainThresholdPercent": 46, "autoReopen": true, "reopenDelaySec": 5 }
+    }
+  }
+}

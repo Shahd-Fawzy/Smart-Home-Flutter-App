@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/rain_window_state.dart';
 import '../screens/rain_window_screen.dart';

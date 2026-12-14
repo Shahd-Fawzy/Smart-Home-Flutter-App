@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Compact "icon / value / label" tile used inside the module cards and screens.
 class InfoTile extends StatelessWidget {

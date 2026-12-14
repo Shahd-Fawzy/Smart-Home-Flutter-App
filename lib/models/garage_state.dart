@@ -14,9 +14,10 @@ class GarageSettings {
   final int occupiedHoldSec;
 
   const GarageSettings({
-    this.openThresholdCm = 20,
+    // Same defaults as GarageModule.h on the ESP32.
+    this.openThresholdCm = 15,
     this.occupiedThresholdCm = 8,
-    this.autoCloseDelaySec = 5,
+    this.autoCloseDelaySec = 3,
     this.occupiedHoldSec = 3,
   });
 

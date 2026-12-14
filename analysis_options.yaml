@@ -18,6 +18,8 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - flutter_application_1/**  # unused template app left in the repo
+    - hardware/**
 
 linter:
   # The lint rules applied to this project can be customized in the

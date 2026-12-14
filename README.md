@@ -2,6 +2,23 @@
 
 One Flutter app + one shared Firebase Realtime Database + several ESP32 modules (IoT Final Project, Fall 2026).
 
+## 0. Integrated build (read this first)
+
+All four modules now run on **one ESP32** with the sketch `hardware/SmartHome_Master/` (`SmartHome_Master.ino` + `DoorModule.h`, `RoomModule.h`, `GarageModule.h`, `RainModule.h`; copy `secrets.example.h` to `secrets.h` and fill in your WiFi and ESP32 account before uploading). The standalone sketches in `hardware/` below are the garage/rain authors' earlier single-module versions; they use different pins and are **not** used in the one-ESP32 build.
+
+Firebase structure used by both the ESP32 and the app (`/devices/<module>/...`):
+
+| Module | sensors (ESP32 → app) | status (ESP32 → app) | alerts | commands (app → ESP32) | settings (app → ESP32, default) |
+|---|---|---|---|---|---|
+| `door_module` | `lastCardUid`, `lastAccess` | `lockState`, `lastSeen` | unknown card | `lock` = `"OPEN"`/`"LOCKED"` | `autoLock` (true), `autoLockSec` (3) |
+| `room_module` | `lightLevel`, `isDark` | `led`, `curtainState`, `mode`, `lastSeen` | – | `mode`, `led`, `curtainOpen` | `darkThreshold` (2000) |
+| `garage_module` | `distanceCm`, `carDetected`, `occupied`, `sensorOk` | `gateState`, `mode`, `lastSeen` | sensor fault | `mode`, `gateOpen` | `openThresholdCm` (15), `occupiedThresholdCm` (8), `autoCloseDelaySec` (3), `occupiedHoldSec` (3) |
+| `rain_module` | `rainRaw`, `rainPercent`, `isRaining`, `sensorOk` | `windowState`, `closedByRain`, `mode`, `lastSeen` | rain / sensor fault | `mode`, `roofClosed` | `rainThresholdPercent` (46), `autoReopen` (true), `reopenDelaySec` (5) |
+
+* `lastSeen` is the Firebase server time in ms; a module counts as offline after 20 s without it. The ESP32 sends each module's data in one request when something changes (at most once per second) and at least every 5 s, and reads `commands` + `settings` every 2 s.
+* `docs/database.rules.example.json`: security rules (only logged-in users; the ESP32 logs in with its own email/password account). `docs/database_seed.json`: optional starting commands/settings to import into an empty database.
+* The device-info rows on the garage/rain screens (IP, RSSI, uptime, firmware) show `-` in the integrated build; the master sketch does not send them.
+
 This README keeps a running log of the integration work. The section **"Smart Garage & Smart Rain/Window — integration log"** was added by the garage/rain team members; the other modules (room, climate, ...) belong to their owners and were not modified.
 
 - [1. What was added](#1-what-was-added)
